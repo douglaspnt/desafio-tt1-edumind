@@ -30,3 +30,15 @@ export function calcularDepositosPorCategoria(
 
   return totais;
 }
+
+export function calcularPercentualAtingido(
+  saldo: number,
+  valorMeta: number | null,
+): number | null {
+  if (valorMeta === null || valorMeta <= 0) {
+    return null;
+  }
+
+  const percentual = (saldo / valorMeta) * 100;
+  return Number(percentual.toFixed(2));
+}
