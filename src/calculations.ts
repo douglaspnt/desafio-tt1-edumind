@@ -42,3 +42,14 @@ export function calcularPercentualAtingido(
   const percentual = (saldo / valorMeta) * 100;
   return Number(percentual.toFixed(2));
 }
+export function temConquistaPrimeiroPasso(
+  movimentacoes: Movimentacao[],
+): boolean {
+  for (const movimentacao of movimentacoes) {
+    if (movimentacao.tipo === "deposito") {
+      return true;
+    }
+  }
+
+  return false;
+}
