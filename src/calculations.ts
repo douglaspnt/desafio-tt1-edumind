@@ -53,3 +53,51 @@ export function temConquistaPrimeiroPasso(
 
   return false;
 }
+// Encontra a segunda-feira da semana de uma data.
+function inicioDaSemana(data: string): string {
+  const [ano, mes, dia] = data.split("-").map(Number);
+  const dataUtc = new Date(Date.UTC(ano, mes - 1, dia));
+  const diaDaSemana = dataUtc.getUTCDay();
+
+  // Conta quantos dias voltar até segunda-feira.
+  const diasDesdeSegunda = (diaDaSemana + 6) % 7;
+  dataUtc.setUTCDate(dataUtc.getUTCDate() - diasDesdeSegunda);
+
+  return dataUtc.toISOString().slice(0, 10);
+}
+
+// Avança uma semana a partir de uma segunda-feira.
+function proximaSemana(segunda: string): string {
+  const dataUtc = new Date(`${segunda}T00:00:00Z`);
+  dataUtc.setUTCDate(dataUtc.getUTCDate() + 7);
+
+  return dataUtc.toISOString().slice(0, 10);
+}
+
+export function temConquistaConstancia(
+  movimentacoes: Movimentacao[],
+): boolean {
+  const semanasComDeposito = new Set<string>();
+
+  // Guarda a segunda-feira de cada semana que teve um depósito.
+  for (const movimentacao of movimentacoes) {
+    if (movimentacao.tipo === "deposito") {
+      semanasComDeposito.add(inicioDaSemana(movimentacao.data));
+    }
+  }
+
+  // Procura uma semana seguida pelas duas semanas seguintes.
+  for (const semana of semanasComDeposito) {
+    const semanaSeguinte = proximaSemana(semana);
+    const terceiraSemana = proximaSemana(semanaSeguinte);
+
+    if (
+      semanasComDeposito.has(semanaSeguinte) &&
+      semanasComDeposito.has(terceiraSemana)
+    ) {
+      return true;
+    }
+  }
+
+  return false;
+}
