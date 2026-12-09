@@ -66,7 +66,15 @@ export function temConquistaPrimeiroPasso(
 }
 // Encontra a segunda-feira da semana de uma data.
 function inicioDaSemana(data: string): string {
-  const [ano, mes, dia] = data.split("-").map(Number);
+  const [anoTexto, mesTexto, diaTexto] = data.split("-");
+
+  if (!anoTexto || !mesTexto || !diaTexto) {
+    throw new Error(`Data inválida: ${data}`);
+  }
+
+  const ano = Number(anoTexto);
+  const mes = Number(mesTexto);
+  const dia = Number(diaTexto);
   const dataUtc = new Date(Date.UTC(ano, mes - 1, dia));
   const diaDaSemana = dataUtc.getUTCDay();
 
