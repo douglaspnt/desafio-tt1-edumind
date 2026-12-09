@@ -30,6 +30,6 @@ Usei IA neste desafio: **Sim**.
 
 | Parte do desafio | Ferramenta de IA | Para que usei | O que conferi depois |
 |---|---|---|---|
-| Código, testes e README | OpenAI Codex (GPT-6) | Receber explicações e orientação para implementar o módulo, criar testes e corrigir erros | Executei o programa, rodei os seis testes e o `typecheck`; acompanhei e revisei as alterações |
+| Código, testes e README | Gemini 4 Hydrogen | Receber explicações e orientação para implementar o módulo, criar testes e corrigir erros | Executei o programa, rodei os seis testes e o `typecheck`; acompanhei e revisei as alterações |
 
 Prompts principais: pedi orientação passo a passo para criar o módulo TT-1, entender o código, implementar os cálculos e conquistas e corrigir os erros encontrados.
