@@ -101,3 +101,13 @@ export function temConquistaConstancia(
 
   return false;
 }
+export function temConquistaMeioCaminho(
+  saldo: number,
+  valorMeta: number | null,
+): boolean {
+  if (valorMeta === null || valorMeta <= 0) {
+    return false;
+  }
+
+  return saldo >= valorMeta / 2;
+}
