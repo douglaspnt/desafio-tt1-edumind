@@ -1,5 +1,10 @@
 import type { Movimentacao } from "./types";
 
+// Arredonda um valor para duas casas decimais, como dinheiro.
+function arredondarDinheiro(valor: number): number {
+  return Math.round((valor + Number.EPSILON) * 100) / 100;
+}
+
 export function calcularSaldo(movimentacoes: Movimentacao[]): number {
   let saldo = 0;
 
@@ -11,13 +16,14 @@ export function calcularSaldo(movimentacoes: Movimentacao[]): number {
     }
   }
 
-  return saldo;
+ return arredondarDinheiro(saldo);
 }
 export function calcularDepositosPorCategoria(
   movimentacoes: Movimentacao[],
 ): Record<string, number> {
   const totais: Record<string, number> = {};
 
+  // Soma cada depósito na categoria correspondente.
   for (const movimentacao of movimentacoes) {
     if (movimentacao.tipo !== "deposito") {
       continue;
@@ -26,6 +32,11 @@ export function calcularDepositosPorCategoria(
     const categoria = movimentacao.categoria;
     const totalAtual = totais[categoria] ?? 0;
     totais[categoria] = totalAtual + movimentacao.valor;
+  }
+
+  // Arredonda os totais para centavos.
+  for (const [categoria, valor] of Object.entries(totais)) {
+    totais[categoria] = arredondarDinheiro(valor);
   }
 
   return totais;
